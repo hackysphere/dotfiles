@@ -1,7 +1,7 @@
 if status is-interactive
 	fish_config theme choose catppuccin-mocha
 
-	fish_add_path -P ~/.local/bin ~/go/bin
+	fish_add_path -P ~/.local/bin ~/go/bin ~/.local/share/JetBrains/Toolbox/scripts
 	set -x VISUAL nvim
 	set -x EDITOR nvim
 
@@ -15,6 +15,7 @@ if status is-interactive
 
 	alias datawriting "watch -n1 'cat /proc/meminfo | grep Dirty'"
 	alias metadataclear "exiftool -all= --icc_profile:all -tagsfromfile @ -colorspacetags"
+	alias tmpdir "builtin cd (mktemp -d)"
 
 	abbr cat bat
 	abbr ls lsd
@@ -30,12 +31,14 @@ if status is-interactive
 
 		for i in $HOME/Documents/Repos/VENDOR/**/.git
 			echo $i;
-			cd $i/..;
+			# using the builtin otherwise zoxide gets in a bad state
+			builtin cd $i/..;
 			git pull;
 		end
 
 		cd "$prevdir"
 	end
-end
 
-zoxide init fish | source
+	set -x _ZO_EXCLUDE_DIRS $HOME:/tmp/*
+	zoxide init fish | source
+end

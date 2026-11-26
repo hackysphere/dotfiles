@@ -40,6 +40,9 @@ return {
 			"yaml",
 			"kdl",
 			"kitty",
+
+			"terraform",
+			"hcl",
 		})
 
 		vim.api.nvim_create_autocmd('FileType', {

@@ -28,6 +28,7 @@ require("config.autocmds")
 vim.filetype.add({
 	extension = {
 		caddy = 'caddy',
+		tf = 'terraform',
 	},
 	filename = {
 		Caddyfile = 'caddy',

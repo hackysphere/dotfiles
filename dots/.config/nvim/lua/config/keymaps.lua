@@ -32,7 +32,7 @@ end
 local function snacksMaps()
 	vim.keymap.set("n", "<leader>t", Snacks.terminal.open, { desc = "Open [t]erminal" })
 	vim.keymap.set("n", "<leader>og", Snacks.lazygit.open, { desc = "Open Lazy[g]it" })
-	vim.keymap.set("n", "<leader>oe", Snacks.explorer.open, { desc = "Open file [e]xplorer" })
+	vim.keymap.set("n", "<leader>e", Snacks.explorer.open, { desc = "Open file [e]xplorer" })
 
 	-- vim.keymap.set("n", "<leader>gi", function()
 	-- 	Snacks.picker.gh_issue()
@@ -53,8 +53,6 @@ end
 local function lspMaps()
 	vim.keymap.set("n", "<leader>lr", ":lsp restart<CR>", { desc = "[R]estart LSP" })
 	vim.keymap.set("n", "<leader>lf", vim.lsp.buf.format, { desc = "[F]ormat file (LSP)" })
-	vim.keymap.set("n", "<leader>la", vim.lsp.buf.code_action, { desc = "Run code [a]ction (LSP)" })
-	vim.keymap.set("n", "<leader>ln", vim.lsp.buf.rename, { desc = "Re[n]ame symbol (LSP)" })
 	vim.keymap.set("n", "<leader>lh", function()
 		vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
 	end, { desc = "Toggle inlay [h]ints (LSP)" })
