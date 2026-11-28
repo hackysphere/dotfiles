@@ -28,6 +28,7 @@ return {
 			"jsx",
 			"json",
 			"svelte",
+			"astro",
 
 			"comment",
 			"markdown",

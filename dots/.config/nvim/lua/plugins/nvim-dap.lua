@@ -4,7 +4,7 @@
 return {
 	"jay-babu/mason-nvim-dap.nvim",
 	dependencies = {
-		"williamboman/mason.nvim",
+		"mason-org/mason.nvim",
 		{
 			"mfussenegger/nvim-dap",
 			config = function()

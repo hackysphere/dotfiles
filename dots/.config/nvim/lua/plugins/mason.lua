@@ -6,27 +6,7 @@
 
 return {
 	"mason-org/mason-lspconfig.nvim",
-	opts = {
-		ensure_installed = {
-			"ast_grep",
-			"lua_ls",
-			-- "basedpyright",
-			"ts_ls",
-			"astro",
-			"svelte",
-			"html",
-			"cssls",
-			"ty",
-			"ruff",
-			"docker_language_server",
-			"docker_compose_language_service",
-			-- "oxlint",  -- currently doesn't support svelte
-			"biome",
-			"gopls",
-			"yamlls",
-			"jsonls",
-		},
-	},
+	opts = {},
 	dependencies = {
 		{ "mason-org/mason.nvim", opts = {} },
 		"neovim/nvim-lspconfig",
@@ -35,17 +15,38 @@ return {
 			opts = {
 				auto_update = true,
 				ensure_installed = {
-					-- formatters
+					"html",
+					"cssls",
+					"biome",
+					"astro",
+					"svelte",
+					"ts_ls",
 					-- "oxfmt",  -- currently doesn't support svelte
-					"stylua",
-					"nixfmt",
+					-- "oxlint",  -- currently doesn't support svelte
 
-					-- linters
-					"jsonlint",
-
-					-- DAPs
+					"ty",
+					"ruff",
 					"debugpy",
+					-- "basedpyright",
+
+					"gopls",
 					"go-debug-adapter",
+
+					"docker_language_server",
+					"docker_compose_language_service",
+
+					"lua_ls",
+					"stylua",
+
+					"yamlls",
+					"jsonls",
+					"jsonlint",
+					"tombi",
+
+					"ast_grep",
+					"nixfmt",
+					"terraformls",
+
 				},
 			},
 		},
