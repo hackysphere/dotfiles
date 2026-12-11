@@ -1,4 +1,3 @@
--- this is the only thing before lazy.nvim because it contains options that will work if everything below fails
 require("config.options")
 
 vim.diagnostic.config({
@@ -21,10 +20,6 @@ vim.diagnostic.config({
 	update_in_insert = true, -- updates while changing file/in insert mode
 })
 
-require("config.lazy")
-require("config.keymaps")
-require("config.autocmds")
-
 vim.filetype.add({
 	extension = {
 		caddy = 'caddy',
@@ -34,3 +29,7 @@ vim.filetype.add({
 		Caddyfile = 'caddy',
 	},
 })
+
+require("config.lazy")
+require("config.keymaps")
+require("config.autocmds")

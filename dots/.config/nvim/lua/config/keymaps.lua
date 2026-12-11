@@ -74,17 +74,17 @@ end
 
 local function diagnosticMaps()
 	vim.keymap.set("n", "<leader>ds", vim.diagnostic.open_float, { desc = "[S]how diagnostic" })
-	vim.keymap.set("n", "<leader>dt", function()
-		vim.diagnostic.config({ virtual_text = not vim.diagnostic.config().virtual_text })
-	end, { desc = "[T]oggle diagnostic messages" })
-	-- vim.keymap.set("n", "<leader>dt", function() vim.diagnostic.enable(not vim.diagnostic.is_enabled()) end, { desc = "[T]oggle diagnostics" })
+	-- vim.keymap.set("n", "<leader>dt", function()
+	-- 	vim.diagnostic.config({ virtual_text = not vim.diagnostic.config().virtual_text })
+	-- end, { desc = "[T]oggle diagnostic messages" })
+	vim.keymap.set("n", "<leader>dt", function() vim.diagnostic.enable(not vim.diagnostic.is_enabled()) end, { desc = "[T]oggle diagnostics" })
 end
 
 local function windowMaps()
 	vim.keymap.set("n", "<C-h>", "<C-w>h", { desc = "Focus upper window" })
 	vim.keymap.set("n", "<C-j>", "<C-w>j", { desc = "Focus left window" })
 	vim.keymap.set("n", "<C-k>", "<C-w>k", { desc = "Focus right window" })
-	vim.keymap.set("n", "<C-l>", "<C-w>l", { desc = "Focus lower window" })
+	vim.keymap.set("n", "<C-l>", "<C-w>l", { desc = "Focus lower window" }) -- this conflicts with default CTRL-L clear bind and CTRL-L clear multicursor bind
 
 	vim.keymap.set("n", "<C-left>", "<C-w><", { desc = "Decrease window width" })
 	vim.keymap.set("n", "<C-down>", "<C-w>-", { desc = "Decrease window height" })
@@ -165,6 +165,9 @@ vim.keymap.set("n", "<leader>gb", ":GitBlameToggle<CR>", { desc = "Show [g]it [b
 
 vim.keymap.set("n", "<Esc>", ":nohlsearch<CR>") -- unhighlights searches after pressing Esc, but still highlights future search requests
 vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
+
+local nvim_ctrl_l_rhs = vim.fn.maparg("<C-l>", "n")
+vim.keymap.set("n", "<leader>c", nvim_ctrl_l_rhs, { desc = "Clear and redraw the screen (CTRL-L)" })
 
 disableArrowMaps()
 snacksMaps()
