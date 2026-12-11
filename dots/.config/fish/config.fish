@@ -39,6 +39,13 @@ if status is-interactive
 		cd "$prevdir"
 	end
 
+	function oc-mini
+		set prevdir $PWD
+		tmpdir
+		opencode mini --agent general
+		builtin cd "$prevdir"
+	end
+
 	set -x _ZO_EXCLUDE_DIRS $HOME:/tmp/*
 	zoxide init fish | source
 end

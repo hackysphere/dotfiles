@@ -4,4 +4,4 @@
 /dots/.config/yazi/plugins
 /dots/.config/kitty/ssh.conf
 /dots/.config/hypr/monitors.lua
-/dots/.config/hypr/workspaces.conf
+/dots/.config/hypr/workspaces.lua
