@@ -7,22 +7,22 @@ return {
 		-- add win.position=right to a command to make window appear on the right side
 		{
 			"<leader>xx",
-			"<cmd>Trouble diagnostics toggle filter.buf=0<cr>",
+			"<cmd>Trouble diagnostics toggle filter.buf=0 focus=true win.position=bottom<cr>",
 			desc = "Diagnostics (Trouble)",
 		},
 		{
 			"<leader>xs",
-			"<cmd>Trouble symbols toggle focus=false<cr>",
+			"<cmd>Trouble symbols toggle focus=true win.position=left<cr>",
 			desc = "[S]ymbols (Trouble)",
 		},
 		{
 			"<leader>xi",
-			"<cmd>Trouble lsp toggle focus=false win.position=right<cr>",
+			"<cmd>Trouble lsp toggle focus=true win.position=left<cr>",
 			desc = "LSP [i]nfo (Trouble)",
 		},
 		{
 			"<leader>xt",
-			"<cmd>Trouble todo toggle<cr>",
+			"<cmd>Trouble todo toggle focus=true win.position=bottom<cr>",
 			desc = "[T]ODOs (Trouble)",
 		},
 	},

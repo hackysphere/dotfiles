@@ -22,13 +22,19 @@ vim.diagnostic.config({
 
 vim.filetype.add({
 	extension = {
-		caddy = 'caddy',
-		tf = 'terraform',
+		caddy = "caddy",
+		tf = "terraform",
 	},
 	filename = {
-		Caddyfile = 'caddy',
+		Caddyfile = "caddy",
 	},
 })
+
+local spellfile = require("nvim.spellfile")
+spellfile.get("en")
+spellfile.get("ru")
+
+require("vim._core.ui2").enable()
 
 require("config.lazy")
 require("config.keymaps")

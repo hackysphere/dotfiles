@@ -32,21 +32,8 @@ end
 local function snacksMaps()
 	vim.keymap.set("n", "<leader>t", Snacks.terminal.open, { desc = "Open [t]erminal" })
 	vim.keymap.set("n", "<leader>og", Snacks.lazygit.open, { desc = "Open Lazy[g]it" })
-	vim.keymap.set("n", "<leader>e", Snacks.explorer.open, { desc = "Open file [e]xplorer" })
 
-	-- vim.keymap.set("n", "<leader>gi", function()
-	-- 	Snacks.picker.gh_issue()
-	-- end, { desc = "GitHub [i]ssues" })
-	-- vim.keymap.set("n", "<leader>gI", function()
-	-- 	Snacks.picker.gh_issue({ state = "all" })
-	-- end, { desc = "GitHub [i]ssues (all)" })
-	-- vim.keymap.set("n", "<leader>gp", function()
-	-- 	Snacks.picker.gh_pr()
-	-- end, { desc = "GitHub [p]ull requests" })
-	-- vim.keymap.set("n", "<leader>gP", function()
-	-- 	Snacks.picker.gh_pr({ state = "all" })
-	-- end, { desc = "GitHub [p]ull requests (all)" })
-
+	-- maybe replace with :Undotree ??
 	vim.keymap.set("n", "<leader>u", Snacks.picker.undo, { desc = "[U]ndo history" })
 end
 
@@ -61,15 +48,6 @@ local function lspMaps()
 	vim.keymap.set("n", "grd", function()
 		vim.lsp.buf.definition()
 	end, { desc = "Go to [d]efinition" })
-
-	-- nvim default keymaps:
-	--- gra: run a code action (on diagnostic)
-	--- grn: rename symbol
-	--- grr: go to reference(s)
-	--- gri: go to implementation
-	--- grt: go to type definition
-	--- gO: list all document symbols
-	--- [insert] Ctrl-s: signature help (shows documentation, unlike blink.cmp (Ctrl-k))
 end
 
 local function diagnosticMaps()
@@ -77,7 +55,9 @@ local function diagnosticMaps()
 	-- vim.keymap.set("n", "<leader>dt", function()
 	-- 	vim.diagnostic.config({ virtual_text = not vim.diagnostic.config().virtual_text })
 	-- end, { desc = "[T]oggle diagnostic messages" })
-	vim.keymap.set("n", "<leader>dt", function() vim.diagnostic.enable(not vim.diagnostic.is_enabled()) end, { desc = "[T]oggle diagnostics" })
+	vim.keymap.set("n", "<leader>dt", function()
+		vim.diagnostic.enable(not vim.diagnostic.is_enabled())
+	end, { desc = "[T]oggle diagnostics" })
 end
 
 local function windowMaps()
@@ -161,13 +141,17 @@ vim.keymap.set("n", "<leader>m", function()
 	require("conform").format()
 end, { desc = "For[m]at" })
 vim.keymap.set("n", "<leader>p", ":Markview splitToggle<CR>", { desc = "[P]review file" })
-vim.keymap.set("n", "<leader>gb", ":GitBlameToggle<CR>", { desc = "Show [g]it [b]lame "})
+vim.keymap.set("n", "<leader>gb", ":Gitsigns toggle_current_line_blame<CR>", { desc = "Show [g]it [b]lame " })
+vim.keymap.set("n", "<leader>gc", ":BlameColumnToggle<CR>", { desc = "Show [g]it blame [c]olumn" })
 
 vim.keymap.set("n", "<Esc>", ":nohlsearch<CR>") -- unhighlights searches after pressing Esc, but still highlights future search requests
 vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
 
 local nvim_ctrl_l_rhs = vim.fn.maparg("<C-l>", "n")
-vim.keymap.set("n", "<leader>c", nvim_ctrl_l_rhs, { desc = "Clear and redraw the screen (CTRL-L)" })
+vim.keymap.set("n", "<C-BS>", nvim_ctrl_l_rhs, { desc = "Clear and redraw the screen (CTRL-L)" })
+
+vim.keymap.set("n", "<leader>e", ":Neotree current focus left<CR>", { desc = "Open Neotree" })
+vim.keymap.set("n", "<leader>os", ":Neotree focus left document_symbols<CR>", { desc = "Open Neotree [s]ymbols" })
 
 disableArrowMaps()
 snacksMaps()

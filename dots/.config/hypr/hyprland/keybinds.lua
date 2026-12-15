@@ -22,6 +22,7 @@ function M.keybinds()
 	windows.windows(M.mainMod)
 	workspaces.workspaces(M.mainMod)
 	groups.groups(M.mainMod)
+
 	audio.audio(M.mainMod)
 	brightness.brightness(M.mainMod)
 	notifications.notifications(M.mainMod)

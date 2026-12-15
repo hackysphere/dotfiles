@@ -7,7 +7,7 @@ return {
 			{ "<leader>o", group = "[O]pen..." },
 			{ "<leader>f", group = "[F]ind..." },
 			{ "<leader>fl", group = "Find [L]SP..." },
-			{ "<leader>g", group = "[G]itHub..." },
+			{ "<leader>g", group = "[G]it..." },
 			{ "<leader>l", group = "[L]SP..." },
 			{ "<leader>d", group = "[D]iagnostics..." },
 			{ "<leader>x", group = "Trouble..." },

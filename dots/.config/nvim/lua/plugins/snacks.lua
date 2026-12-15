@@ -7,16 +7,11 @@ return {
 	---@type snacks.Config
 	opts = {
 		lazygit = { enabled = true },
-		github = { enabled = true },
 		terminal = { enabled = true },
 		picker = {
 			enabled = true,
 			hidden = true,
 			ignored = true,
-		},
-		explorer = {
-			replace_netrw = true,
-			trash = true,
 		},
 		indent = {
 			priority = 1,
@@ -28,10 +23,9 @@ return {
 			},
 		},
 		statuscolumn = {
-			-- this *shouldn't* conflict with gitsigns...
 			folds = {
 				open = true,
-				git_hl = false,
+				git_hl = true,
 			},
 		},
 		scroll = {

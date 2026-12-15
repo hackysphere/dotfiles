@@ -31,3 +31,5 @@ vim.o.updatetime = 2000 -- time for neovim to automatically save to swap and for
 
 vim.g.mapleader = " " -- key used for custom binds
 vim.g.maplocalleader = "\\" -- key used for *local* custom binds (like in lazy.nvim)
+
+vim.opt.messagesopt:append("pager:<CR>,timeout:4000")
