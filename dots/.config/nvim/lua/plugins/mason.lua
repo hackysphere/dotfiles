@@ -23,6 +23,7 @@ return {
 					"ts_ls",
 					-- "oxfmt",  -- currently doesn't support svelte
 					-- "oxlint",  -- currently doesn't support svelte
+					"emmet_language_server",
 
 					"ty",
 					"ruff",
@@ -46,7 +47,6 @@ return {
 					"ast_grep",
 					"nixfmt",
 					"terraformls",
-
 				},
 			},
 		},
