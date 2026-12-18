@@ -134,6 +134,15 @@ local function dapMaps()
 	end, { desc = "[W]atch expression (DAP)" })
 end
 
+local function gitsignsMaps()
+	vim.keymap.set("n", "<leader>gb", ":Gitsigns toggle_current_line_blame<CR>", { desc = "Show [g]it [b]lame for line" })
+	vim.keymap.set("n", "<leader>gl", ":Gitsigns blame<CR>", { desc = "Show [G]itsigns blame co[l]umn" })
+	vim.keymap.set({ "n", "v" }, "<leader>gs", ":Gitsigns stage_hunk<CR>", { desc = "[S]tage/unstage Git hunk" })
+	vim.keymap.set({ "n", "v" }, "<leader>gr", ":Gitsigns reset_hunk<CR>", { desc = "[R]eset Git hunk" })
+	vim.keymap.set({ "n", "v" }, "[g", ":Gitsigns nav_hunk prev<CR>", { desc = "Go to previous git hunk" })
+	vim.keymap.set({ "n", "v" }, "]g", ":Gitsigns nav_hunk next<CR>", { desc = "Go to next git hunk" })
+end
+
 -- these are keymaps that are either non-plugin-dependent, only one is necessary for a plugin, or really important
 vim.keymap.set("n", "<leader>ol", ":Lazy<CR>", { desc = "Open [L]azy.nvim" })
 vim.keymap.set("n", "<leader>om", ":Mason<CR>", { desc = "Open [M]ason" })
@@ -141,7 +150,6 @@ vim.keymap.set("n", "<leader>m", function()
 	require("conform").format()
 end, { desc = "For[m]at" })
 vim.keymap.set("n", "<leader>p", ":Markview splitToggle<CR>", { desc = "[P]review file" })
-vim.keymap.set("n", "<leader>gb", ":Gitsigns toggle_current_line_blame<CR>", { desc = "Show [g]it [b]lame " })
 vim.keymap.set("n", "<leader>gc", ":BlameColumnToggle<CR>", { desc = "Show [g]it blame [c]olumn" })
 
 vim.keymap.set("n", "<Esc>", ":nohlsearch<CR>") -- unhighlights searches after pressing Esc, but still highlights future search requests
@@ -150,7 +158,7 @@ vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" }
 local nvim_ctrl_l_rhs = vim.fn.maparg("<C-l>", "n")
 vim.keymap.set("n", "<C-BS>", nvim_ctrl_l_rhs, { desc = "Clear and redraw the screen (CTRL-L)" })
 
-vim.keymap.set("n", "<leader>e", ":Neotree current focus left<CR>", { desc = "Open Neotree" })
+vim.keymap.set("n", "<leader>e", ":Neotree reveal focus left<CR>", { desc = "Open Neotree" })
 vim.keymap.set("n", "<leader>os", ":Neotree focus left document_symbols<CR>", { desc = "Open Neotree [s]ymbols" })
 
 disableArrowMaps()
@@ -161,4 +169,5 @@ diagnosticMaps()
 windowMaps()
 sessionMaps()
 dapMaps()
+gitsignsMaps()
 -- trouble.nvim mappings are in the plugin file

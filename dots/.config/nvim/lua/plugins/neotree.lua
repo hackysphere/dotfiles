@@ -10,6 +10,9 @@ return {
 	---@module 'neo-tree'
 	---@type neotree.Config
 	opts = {
+		clipboard = {
+			symb = "global",
+		},
 		filesystem = {
 			filtered_items = {
 				visible = true,
@@ -58,11 +61,13 @@ return {
 				Class = { icon = "", hl = "Include" },
 				Method = { icon = "", hl = "Function" },
 			},
+			follow_cursor = true,
+			follow_tree_cursor = true,
 		},
 		git_status = {
 			symbols = {
 				conflict = "",
 			}
-		}
+		},
 	},
 }
