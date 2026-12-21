@@ -36,12 +36,12 @@
 - Rule:
   - MouseGesture: Mouse Left
   - KeyPress:
-    - [Control_L, Super_L, Right]
+    - [Control_L, Super_L, h]
     - click
 - Rule:
   - MouseGesture: Mouse Right
   - KeyPress:
-    - [Control_L, Super_L, Left]
+    - [Control_L, Super_L, l]
     - click
 ...
 ---
@@ -54,5 +54,10 @@
   - Key: [Dashboard Launchpad/Action Center, pressed]
   - KeyPress:
     - [Super_L, space]
+    - click
+- Rule:
+  - Key: [Show Desktop, pressed]
+  - KeyPress:
+    - [Super_L, s]
     - click
 ...

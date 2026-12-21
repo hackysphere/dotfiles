@@ -1,3 +1,5 @@
+local nvim_ctrl_l_rhs = vim.fn.maparg("<C-l>", "n")
+
 local function disableArrowMaps()
 	vim.keymap.set("n", "<left>", '<cmd>echo "Use h to move!!"<CR>')
 	vim.keymap.set("n", "<right>", '<cmd>echo "Use l to move!!"<CR>')
@@ -179,7 +181,6 @@ vim.keymap.set("n", "<leader>gc", ":BlameColumnToggle<CR>", { desc = "Show [g]it
 vim.keymap.set("n", "<Esc>", ":nohlsearch<CR>") -- unhighlights searches after pressing Esc, but still highlights future search requests
 vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
 
-local nvim_ctrl_l_rhs = vim.fn.maparg("<C-l>", "n")
 vim.keymap.set("n", "<C-BS>", nvim_ctrl_l_rhs, { desc = "Clear and redraw the screen (CTRL-L)" })
 
 vim.keymap.set("n", "<leader>e", ":Neotree reveal focus left<CR>", { desc = "Open Neotree" })

@@ -6,9 +6,9 @@ return {
 	keys = {
 		-- add win.position=right to a command to make window appear on the right side
 		{
-			"<leader>xx",
+			"<leader>xd",
 			"<cmd>Trouble diagnostics toggle filter.buf=0 focus=true win.position=bottom<cr>",
-			desc = "Diagnostics (Trouble)",
+			desc = "[D]iagnostics (Trouble)",
 		},
 		{
 			"<leader>xs",

@@ -16,6 +16,7 @@ if status is-interactive
 	alias datawriting "watch -n1 'cat /proc/meminfo | grep Dirty'"
 	alias metadataclear "exiftool -all= --icc_profile:all -tagsfromfile @ -colorspacetags"
 	alias tmpdir "builtin cd (mktemp -d)"
+	alias bgrun "systemd-run --user"
 
 	abbr cat bat
 	abbr ls lsd

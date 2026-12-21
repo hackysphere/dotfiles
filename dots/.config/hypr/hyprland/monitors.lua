@@ -1,10 +1,9 @@
 local M = {}
 
 M.monitor_list = {
-	{ "desc:BOE 0x07C9",                 1.2 }, -- thinkpad t14
-	{ "desc:BOE 0x0BCA",                 1.177 }, -- framework 13
-	{ "desc:ASUSTek COMPUTER INC VA27D", 1 }, -- asus monitor
-	{ "DP-4",                            1.2 }, -- wacom; TODO: need to figure out how to name without leaking serial
+	{ "desc:BOE 0x07C9", 1.2 },   -- thinkpad t14
+	{ "desc:BOE 0x0BCA", 1.177 }, -- framework 13
+	-- { "DP-4",         1.2 },   -- wacom; TODO: need to figure out how to name without leaking serial
 }
 
 function M.monitors()
@@ -13,6 +12,15 @@ function M.monitors()
 		mode = "preferred",
 		position = "auto",
 		scale = "auto",
+	})
+
+	-- asus monitor
+	-- configuring this monitor is annoying
+	hl.monitor({
+		output = "desc:ASUSTek COMPUTER INC VA27D",
+		mode = "highres",
+		position = "auto-left",
+		scale = "0.8",
 	})
 
 
