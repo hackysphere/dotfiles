@@ -154,18 +154,19 @@ vim.keymap.set("n", "<leader>gb", ":Gitsigns toggle_current_line_blame<CR>", { d
 vim.keymap.set("n", "<leader>gl", ":Gitsigns blame<CR>", { desc = "Show [G]itsigns blame co[l]umn" })
 vim.keymap.set({ "n", "v" }, "<leader>gs", ":Gitsigns stage_hunk<CR>", { desc = "[S]tage/unstage Git hunk" })
 vim.keymap.set({ "n", "v" }, "<leader>gr", ":Gitsigns reset_hunk<CR>", { desc = "[R]eset Git hunk" })
-vim.keymap.set({ "n", "v" }, "[C", ":Gitsigns nav_hunk first<CR>", { desc = "Go to first git chunk" })
-vim.keymap.set({ "n", "v" }, "[c", ":Gitsigns nav_hunk prev<CR>", { desc = "Go to previous git chunk" })
-vim.keymap.set({ "n", "v" }, "]c", ":Gitsigns nav_hunk next<CR>", { desc = "Go to next git chunk" })
-vim.keymap.set({ "n", "v" }, "]C", ":Gitsigns nav_hunk last<CR>", { desc = "Go to last git chunk" })
+-- these are g instead of c in order to not break diffmode
+vim.keymap.set({ "n", "v" }, "[G", ":Gitsigns nav_hunk first<CR>", { desc = "Go to first git chunk" })
+vim.keymap.set({ "n", "v" }, "[g", ":Gitsigns nav_hunk prev<CR>", { desc = "Go to previous git chunk" })
+vim.keymap.set({ "n", "v" }, "]g", ":Gitsigns nav_hunk next<CR>", { desc = "Go to next git chunk" })
+vim.keymap.set({ "n", "v" }, "]G", ":Gitsigns nav_hunk last<CR>", { desc = "Go to last git chunk" })
 vim.keymap.set("n", "<leader>gp", ":Gitsigns preview_hunk<CR>", { desc = "[P]review hunk changes" })
 
 --------------
 -- diffview --
 --------------
 vim.keymap.set("n", "<leader>gd", ":DiffviewToggle<CR>", { desc = "Toggle [d]iffview" })
-vim.keymap.set("n", "<leader>gh", ":DiffviewFileHistory % --follow", {desc = "Git file [h]istory"})
-vim.keymap.set("n", "<leader>gH", ":DiffviewFileHistory", {desc = "Git repo [H]istory"})
+vim.keymap.set("n", "<leader>gh", ":DiffviewFileHistory % --follow<CR>", {desc = "Git file [h]istory"})
+vim.keymap.set("n", "<leader>gH", ":DiffviewFileHistory<CR>", {desc = "Git repo [H]istory"})
 
 -----------
 -- other --
