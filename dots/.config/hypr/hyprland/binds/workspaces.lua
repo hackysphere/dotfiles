@@ -5,14 +5,15 @@ function M.workspaces(mainMod)
 	-- Move active window to a workspace with mainMod + SHIFT + [0-9]
 	for i = 1, 10 do
 		local key = i % 10 -- 10 maps to key 0
-		hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
-		hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+		hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i, on_current_monitor = true }))
+		hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i, on_current_monitor = true }))
 	end
 
 	-- Switch workspaces with mainMod + CTRL + [left, right]
+	hl.bind(mainMod .. " + CTRL + left", hl.dsp.focus({ workspace = "-1", on_current_monitor = true }))
+	hl.bind(mainMod .. " + CTRL + right", hl.dsp.focus({ workspace = "+1", on_current_monitor = true }))
+
 	-- Move window to workspaces with mainMod + SHIFT + [left, right]
-	hl.bind(mainMod .. " + CTRL + left", hl.dsp.focus({ workspace = "-1" }))
-	hl.bind(mainMod .. " + CTRL + right", hl.dsp.focus({ workspace = "+1" }))
 	hl.bind(mainMod .. " + SHIFT + left", hl.dsp.window.move({ workspace = "-1" }))
 	hl.bind(mainMod .. " + SHIFT + right", hl.dsp.window.move({ workspace = "+1" }))
 
@@ -23,8 +24,8 @@ function M.workspaces(mainMod)
 	hl.bind(mainMod .. " + SHIFT + X", hl.dsp.window.move({ workspace = "special:persistent-apps" }))
 
 	-- Scroll through existing workspaces with mainMod + scroll
-	hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
-	hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
+	hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1", on_current_monitor = true }))
+	hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1", on_current_monitor = true }))
 
 	-- Move/resize windows with mainMod + LMB/RMB and dragging
 	hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
