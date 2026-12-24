@@ -9,13 +9,17 @@ function M.workspaces(mainMod)
 		hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i, on_current_monitor = true }))
 	end
 
-	-- Switch workspaces with mainMod + CTRL + [left, right]
+	-- Move to another workspace with mainMod + CTRL + (arrows or vim motions)
+	hl.bind(mainMod .. " + CTRL + H", hl.dsp.focus({ workspace = "-1", on_current_monitor = true }))
 	hl.bind(mainMod .. " + CTRL + left", hl.dsp.focus({ workspace = "-1", on_current_monitor = true }))
+	hl.bind(mainMod .. " + CTRL + L", hl.dsp.focus({ workspace = "+1", on_current_monitor = true }))
 	hl.bind(mainMod .. " + CTRL + right", hl.dsp.focus({ workspace = "+1", on_current_monitor = true }))
 
-	-- Move window to workspaces with mainMod + SHIFT + [left, right]
-	hl.bind(mainMod .. " + SHIFT + left", hl.dsp.window.move({ workspace = "-1" }))
-	hl.bind(mainMod .. " + SHIFT + right", hl.dsp.window.move({ workspace = "+1" }))
+	-- Move a window to another workspace with mainMod + CTRL + SHIFT + (arrows or vim motions)
+	hl.bind(mainMod .. " + CTRL + SHIFT + H", hl.dsp.window.move({ workspace = "-1" }))
+	hl.bind(mainMod .. " + CTRL + SHIFT + left", hl.dsp.window.move({ workspace = "-1" }))
+	hl.bind(mainMod .. " + CTRL + SHIFT + L", hl.dsp.window.move({ workspace = "+1" }))
+	hl.bind(mainMod .. " + CTRL + SHIFT + right", hl.dsp.window.move({ workspace = "+1" }))
 
 	-- Special workspaces
 	hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("magic"))

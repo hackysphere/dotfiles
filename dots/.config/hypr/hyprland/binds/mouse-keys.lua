@@ -3,6 +3,8 @@
 local M = {}
 
 function M.mouse_keys(mainMod)
+	-- disabled for now
+end; local function _(mainMod)
 	-- FIXME: this is broken and i don't know why
 	-- if timestamp_ms() is refreshed with a hyprland notification it works, otherwise it doesn't
 	-- Mouse keys
@@ -53,6 +55,7 @@ function M.mouse_keys(mainMod)
 		return inner_func
 	end)()
 
+	-- FIXME: conflict with vim-binds
 	hl.bind(mainMod .. " + CTRL + h", function()
 		mouse_keys_action(false, true)
 	end, { repeating = true })
@@ -66,6 +69,7 @@ function M.mouse_keys(mainMod)
 		mouse_keys_action(false, false)
 	end, { repeating = true })
 
+	-- FIXME: conflict with vim-binds because of physical layout
 	hl.bind(mainMod .. " + CTRL + u", hl.dsp.exec_cmd("ydotool click 0xC0"))
 	hl.bind(mainMod .. " + CTRL + i", hl.dsp.exec_cmd("ydotool click 0xC2"))
 	hl.bind(mainMod .. " + CTRL + o", hl.dsp.exec_cmd("ydotool click 0xC1"))

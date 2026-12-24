@@ -9,3 +9,6 @@ if not working:
 2. `git restore .`
 3. `stow dots`
 
+## notes
+- lock is remapped from SUPER+L to SUPER+; because of vim motions for moving between windows
+- all hyprland window/workspace/group actions support vim motions for movement and also arrow keys

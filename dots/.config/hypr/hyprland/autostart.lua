@@ -12,6 +12,7 @@ M.commands = {
 	"uwsm app -- blueman-applet",
 	"uwsm app -- kdeconnect-indicator",
 	"uwsm app -- udiskie",
+	"uwsm app -- solaar",
 
 	"uwsm app -- waybar",
 	"uwsm app -- hypridle",

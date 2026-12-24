@@ -60,4 +60,9 @@
   - KeyPress:
     - [Super_L, s]
     - click
+- Rule:
+  - Key: [Screen Lock, pressed]
+  - KeyPress:
+    - [Super_L, semicolon]
+    - click
 ...
